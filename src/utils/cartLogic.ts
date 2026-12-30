@@ -21,7 +21,7 @@ export const buildCartKey = (item: MenuItem, customization?: CartCustomization) 
   )
     .map((a) => a.id)
     .sort()
-    .join('_')}`;
+    .join('_')}-${customization?.notes?.trim() || ''}`;
 
 // Size multiplier applies to the base price only; add-ons keep their flat price
 export const getSizeMultiplier = (item: MenuItem, sizeName?: string) =>
