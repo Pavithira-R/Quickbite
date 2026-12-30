@@ -5,6 +5,7 @@ import { MenuItem } from '../types';
 import { Colors, BorderRadius, Spacing } from '../theme/colors';
 import { useMenu } from '../context/MenuContext';
 import { useCart } from '../context/CartContext';
+import { getDefaultCustomization } from '../utils/cartLogic';
 import { MenuItemImage } from './MenuItemImage';
 
 interface MenuCardProps {
@@ -107,7 +108,7 @@ export const MenuCard: React.FC<MenuCardProps> = ({ item, onPress }) => {
             style={styles.addButton}
             onPress={(e) => {
               e?.stopPropagation?.();
-              addToCart(item, 1);
+              addToCart(item, 1, getDefaultCustomization(item));
             }}
             activeOpacity={0.8}
             accessibilityLabel={`Add ${item.name} to cart`}
