@@ -8,7 +8,7 @@ import { useCart } from '../context/CartContext';
 import { Header } from '../components/Header';
 import { MenuItemImage } from '../components/MenuItemImage';
 import { CustomizationOption } from '../types';
-import { calculateUnitPrice, getDefaultCustomization } from '../utils/cartLogic';
+import { calculateUnitPrice, getDefaultCustomization } from '../utils/cart';
 
 export const ItemDetailScreen: React.FC = () => {
   const { goBack } = useNavigation();

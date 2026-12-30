@@ -1,6 +1,6 @@
 import React, { createContext, ReactNode, useContext, useMemo, useState } from 'react';
 import { Order, OrderStatus } from '../types';
-import { generateOrderNumber, getNextOrderStatus } from '../utils/cartLogic';
+import { generateOrderNumber, getNextOrderStatus } from '../utils/orders';
 import { useAuth } from './AuthContext';
 import { useCart } from './CartContext';
 import { useNavigation } from './NavigationContext';

@@ -1,6 +1,6 @@
 import React, { createContext, ReactNode, useContext, useState } from 'react';
 import { ScreenName, ScreenParams } from '../types';
-import { popScreen, pushScreen, ScreenStack } from '../utils/cartLogic';
+import { popScreen, pushScreen, ScreenStack } from '../utils/navigation';
 
 interface NavigationContextValue {
   currentScreen: ScreenName;

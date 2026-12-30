@@ -13,7 +13,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
 import { useNavigation } from '../context/NavigationContext';
 import { useAuth } from '../context/AuthContext';
-import { validateLoginInput } from '../utils/cartLogic';
+import { validateLoginInput } from '../utils/auth';
 
 export const LoginScreen: React.FC = () => {
   const { navigateTo } = useNavigation();
