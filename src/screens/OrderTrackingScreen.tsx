@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
@@ -12,19 +12,7 @@ export const OrderTrackingScreen: React.FC = () => {
   const { orders, activeOrder, setActiveOrderById, advanceOrderStatus, reorderPastOrder } =
     useOrders();
 
-  const [estimatedMinutesLeft, setEstimatedMinutesLeft] = useState(8);
-
   const currentOrder = activeOrder || orders[0];
-
-  useEffect(() => {
-    if (!currentOrder || currentOrder.status === 'Completed') return;
-
-    const timer = setInterval(() => {
-      setEstimatedMinutesLeft((prev) => (prev > 1 ? prev - 1 : 1));
-    }, 45000);
-
-    return () => clearInterval(timer);
-  }, [currentOrder]);
 
   if (!currentOrder) {
     return (
@@ -86,14 +74,14 @@ export const OrderTrackingScreen: React.FC = () => {
 
         <View style={styles.etaCard}>
           <View style={styles.etaHeader}>
-            <View>
-              <Text style={styles.etaSub}>ESTIMATED PICKUP</Text>
+            <View style={styles.etaTextCol}>
+              <Text style={styles.etaSub}>PICKUP TIME</Text>
               <Text style={styles.etaTitle}>
                 {currentOrder.status === 'Completed'
                   ? 'Order completed'
                   : currentOrder.status === 'Ready for Pickup'
                     ? 'Ready at the counter'
-                    : `About ${estimatedMinutesLeft} min left`}
+                    : currentOrder.pickupTime}
               </Text>
             </View>
             <View style={styles.etaIconCircle}>
@@ -274,6 +262,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+  etaTextCol: {
+    flex: 1,
+    marginRight: Spacing.md,
   },
   etaSub: {
     fontSize: 10,
