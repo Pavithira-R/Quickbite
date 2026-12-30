@@ -1,11 +1,7 @@
 import React, { createContext, ReactNode, useContext, useMemo, useState } from 'react';
 import { CartCustomization, CartItem, MenuItem } from '../types';
-import {
-  addItemToCart,
-  calculateCartTotals,
-  updateItemQuantity,
-  validatePromoCode,
-} from '../utils/cartLogic';
+import { addItemToCart, calculateCartTotals, updateItemQuantity } from '../utils/cart';
+import { validatePromoCode } from '../utils/promo';
 import { useToast } from './ToastContext';
 
 interface CartContextValue {

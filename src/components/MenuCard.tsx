@@ -5,7 +5,7 @@ import { MenuItem } from '../types';
 import { Colors, BorderRadius, Spacing } from '../theme/colors';
 import { useMenu } from '../context/MenuContext';
 import { useCart } from '../context/CartContext';
-import { getDefaultCustomization } from '../utils/cartLogic';
+import { getDefaultCustomization } from '../utils/cart';
 import { MenuItemImage } from './MenuItemImage';
 
 interface MenuCardProps {
