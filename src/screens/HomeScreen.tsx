@@ -9,6 +9,7 @@ import { useCart } from '../context/CartContext';
 import { Header } from '../components/Header';
 import { CategoryPills } from '../components/CategoryPills';
 import { MenuCard } from '../components/MenuCard';
+import { CATEGORIES } from '../data/mockData';
 import { MenuItem } from '../types';
 
 export const HomeScreen: React.FC = () => {
@@ -41,6 +42,11 @@ export const HomeScreen: React.FC = () => {
       return matchCategory && matchDietary && matchSearch;
     });
   }, [menuItems, selectedCategory, dietaryFilter, searchQuery]);
+
+  const sectionTitle =
+    selectedCategory === 'all'
+      ? 'Menu'
+      : CATEGORIES.find((category) => category.id === selectedCategory)?.label;
 
   const handleSelectItem = (item: MenuItem) => {
     setSelectedMenuItem(item);
@@ -131,11 +137,7 @@ export const HomeScreen: React.FC = () => {
         <CategoryPills selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
 
         <View style={styles.sectionHeader}>
-          <Text style={styles.sectionTitle}>
-            {selectedCategory === 'all'
-              ? 'Menu'
-              : `${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)}`}
-          </Text>
+          <Text style={styles.sectionTitle}>{sectionTitle}</Text>
           <Text style={styles.itemCountText}>{filteredItems.length} items</Text>
         </View>
 

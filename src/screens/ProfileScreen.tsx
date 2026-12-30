@@ -10,7 +10,7 @@ import { Header } from '../components/Header';
 export const ProfileScreen: React.FC = () => {
   const { navigateTo } = useNavigation();
   const { user, logoutUser, topUpWallet } = useAuth();
-  const { orders, reorderPastOrder } = useOrders();
+  const { orders, setActiveOrderById, reorderPastOrder } = useOrders();
 
   const [topUpModalVisible, setTopUpModalVisible] = useState(false);
   const [selectedTopUpAmount, setSelectedTopUpAmount] = useState(1000);
@@ -18,6 +18,11 @@ export const ProfileScreen: React.FC = () => {
   const handleTopUpConfirm = () => {
     topUpWallet(selectedTopUpAmount);
     setTopUpModalVisible(false);
+  };
+
+  const handleViewOrder = (orderId: string) => {
+    setActiveOrderById(orderId);
+    navigateTo('OrderTracking', { orderId });
   };
 
   return (
@@ -130,7 +135,7 @@ export const ProfileScreen: React.FC = () => {
                   <View style={styles.orderActions}>
                     <TouchableOpacity
                       style={styles.viewOrderBtn}
-                      onPress={() => navigateTo('OrderTracking', { orderId: ord.id })}
+                      onPress={() => handleViewOrder(ord.id)}
                     >
                       <Text style={styles.viewOrderText}>View</Text>
                     </TouchableOpacity>

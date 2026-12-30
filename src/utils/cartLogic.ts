@@ -21,7 +21,13 @@ export const buildCartKey = (item: MenuItem, customization?: CartCustomization) 
   )
     .map((a) => a.id)
     .sort()
-    .join('_')}`;
+    .join('_')}-${customization?.notes?.trim() || ''}`;
+
+// Preselected options, shared by quick add and the item screen so both build the same cart line
+export const getDefaultCustomization = (item: MenuItem): CartCustomization => ({
+  size: item.availableCustomizations?.sizes?.[0]?.name,
+  spiceLevel: item.availableCustomizations?.spiceLevels?.[0],
+});
 
 // Size multiplier applies to the base price only; add-ons keep their flat price
 export const getSizeMultiplier = (item: MenuItem, sizeName?: string) =>

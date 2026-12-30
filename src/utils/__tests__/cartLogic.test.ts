@@ -5,6 +5,7 @@ import {
   buildCartKey,
   calculateCartTotals,
   generateOrderNumber,
+  getDefaultCustomization,
   getNextOrderStatus,
   popScreen,
   pushScreen,
@@ -81,6 +82,34 @@ describe('cart updates', () => {
     let cart = addItemToCart([], burger, 1, { spiceLevel: 'Medium' });
     cart = addItemToCart(cart, burger, 1, { spiceLevel: 'Mild' });
     expect(cart).toHaveLength(2);
+  });
+
+  it('keeps the same item with different notes as separate lines', () => {
+    let cart = addItemToCart([], burger, 1, { notes: 'No onions' });
+    cart = addItemToCart(cart, burger, 1, { notes: 'Extra sauce' });
+    expect(cart.map((line) => line.customization?.notes)).toEqual(['No onions', 'Extra sauce']);
+  });
+
+  it('merges items when the notes match', () => {
+    let cart = addItemToCart([], burger, 1, { notes: 'No onions' });
+    cart = addItemToCart(cart, burger, 1, { notes: ' No onions ' });
+    expect(cart).toHaveLength(1);
+    expect(cart[0].quantity).toBe(2);
+  });
+
+  it('uses the first size and spice level as defaults', () => {
+    expect(getDefaultCustomization(burger)).toEqual({ size: undefined, spiceLevel: 'Mild' });
+    expect(getDefaultCustomization(macchiato)).toEqual({
+      size: 'Regular (12oz)',
+      spiceLevel: undefined,
+    });
+  });
+
+  it('merges a quick add with the same item added using default options', () => {
+    let cart = addItemToCart([], burger, 1, getDefaultCustomization(burger));
+    cart = addItemToCart(cart, burger, 1, { spiceLevel: 'Mild' });
+    expect(cart).toHaveLength(1);
+    expect(cart[0].quantity).toBe(2);
   });
 
   it('builds the same key regardless of add-on order', () => {

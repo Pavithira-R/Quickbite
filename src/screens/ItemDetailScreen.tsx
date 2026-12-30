@@ -8,7 +8,7 @@ import { useCart } from '../context/CartContext';
 import { Header } from '../components/Header';
 import { MenuItemImage } from '../components/MenuItemImage';
 import { CustomizationOption } from '../types';
-import { calculateUnitPrice } from '../utils/cartLogic';
+import { calculateUnitPrice, getDefaultCustomization } from '../utils/cartLogic';
 
 export const ItemDetailScreen: React.FC = () => {
   const { goBack } = useNavigation();
@@ -16,16 +16,11 @@ export const ItemDetailScreen: React.FC = () => {
   const { addToCart } = useCart();
 
   const item = selectedMenuItem;
+  const defaults = item ? getDefaultCustomization(item) : undefined;
 
   const [quantity, setQuantity] = useState(1);
-  const [selectedSpice, setSelectedSpice] = useState<string>(
-    item?.availableCustomizations?.spiceLevels
-      ? item.availableCustomizations.spiceLevels[0]
-      : 'Mild',
-  );
-  const [selectedSize, setSelectedSize] = useState<string>(
-    item?.availableCustomizations?.sizes ? item.availableCustomizations.sizes[0].name : 'Regular',
-  );
+  const [selectedSpice, setSelectedSpice] = useState(defaults?.spiceLevel);
+  const [selectedSize, setSelectedSize] = useState(defaults?.size);
   const [selectedAddOns, setSelectedAddOns] = useState<CustomizationOption[]>([]);
   const [specialNote, setSpecialNote] = useState('');
 
