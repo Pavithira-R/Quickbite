@@ -1,6 +1,5 @@
 import React from 'react';
-import { Redirect, Stack } from 'expo-router';
-import { useAuth } from '../../context/AuthContext';
+import { Stack } from 'expo-router';
 import { SessionProvider } from '../../context/SessionProvider';
 import { Colors } from '../../theme/colors';
 
@@ -10,11 +9,6 @@ export const unstable_settings = {
 };
 
 export default function AppLayout() {
-  const { user } = useAuth();
-
-  // Everything in this folder needs a signed-in user or guest
-  if (!user) return <Redirect href="/" />;
-
   return (
     <SessionProvider>
       <Stack

@@ -7,7 +7,7 @@ import { AuthProvider, useAuth } from '../context/AuthContext';
 import { ToastProvider } from '../context/ToastContext';
 import { Colors } from '../theme/colors';
 
-// Signing in removes the welcome and login screens, so the router moves on to the app by itself
+// Signing in or out changes which screens exist, so the router moves to the right one by itself
 const RootStack: React.FC = () => {
   const { user } = useAuth();
 
@@ -17,7 +17,9 @@ const RootStack: React.FC = () => {
         <Stack.Screen name="index" />
         <Stack.Screen name="login" />
       </Stack.Protected>
-      <Stack.Screen name="(app)" />
+      <Stack.Protected guard={!!user}>
+        <Stack.Screen name="(app)" />
+      </Stack.Protected>
     </Stack>
   );
 };
