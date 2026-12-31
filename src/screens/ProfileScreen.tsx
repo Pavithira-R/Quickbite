@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Modal } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
-import { useNavigation } from '../context/NavigationContext';
 import { useAuth } from '../context/AuthContext';
 import { useOrders } from '../context/OrdersContext';
 import { Header } from '../components/Header';
+import { Order } from '../types';
+import { openTab } from '../utils/navigation';
 
 export const ProfileScreen: React.FC = () => {
-  const { navigateTo } = useNavigation();
   const { user, logoutUser, topUpWallet } = useAuth();
   const { orders, setActiveOrderById, reorderPastOrder } = useOrders();
 
@@ -22,7 +22,12 @@ export const ProfileScreen: React.FC = () => {
 
   const handleViewOrder = (orderId: string) => {
     setActiveOrderById(orderId);
-    navigateTo('OrderTracking', { orderId });
+    openTab('/orders');
+  };
+
+  const handleReorder = (order: Order) => {
+    reorderPastOrder(order);
+    openTab('/cart');
   };
 
   return (
@@ -142,7 +147,7 @@ export const ProfileScreen: React.FC = () => {
 
                     <TouchableOpacity
                       style={styles.reorderSmallBtn}
-                      onPress={() => reorderPastOrder(ord)}
+                      onPress={() => handleReorder(ord)}
                     >
                       <Ionicons name="refresh" size={13} color="#FFFFFF" />
                       <Text style={styles.reorderSmallText}>Reorder</Text>

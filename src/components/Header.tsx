@@ -1,10 +1,11 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { usePathname } from 'expo-router';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
-import { useNavigation } from '../context/NavigationContext';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import { goBack, openTab } from '../utils/navigation';
 
 interface HeaderProps {
   title?: string;
@@ -21,7 +22,7 @@ export const Header: React.FC<HeaderProps> = ({
   onBack,
   rightAction,
 }) => {
-  const { currentScreen, goBack, navigateTo } = useNavigation();
+  const pathname = usePathname();
   const { user } = useAuth();
   const { cartItemCount } = useCart();
 
@@ -48,7 +49,7 @@ export const Header: React.FC<HeaderProps> = ({
         ) : (
           <TouchableOpacity
             style={styles.brandRow}
-            onPress={() => navigateTo('Home')}
+            onPress={() => openTab('/menu')}
             activeOpacity={0.8}
           >
             <View style={styles.logoBadge}>
@@ -82,10 +83,10 @@ export const Header: React.FC<HeaderProps> = ({
           rightAction
         ) : (
           <View style={styles.defaultActions}>
-            {currentScreen !== 'Cart' && (
+            {pathname !== '/cart' && (
               <TouchableOpacity
                 style={styles.iconButton}
-                onPress={() => navigateTo('Cart')}
+                onPress={() => openTab('/cart')}
                 activeOpacity={0.7}
                 accessibilityLabel="Shopping Cart"
               >
@@ -98,10 +99,10 @@ export const Header: React.FC<HeaderProps> = ({
               </TouchableOpacity>
             )}
 
-            {currentScreen !== 'Profile' && (
+            {pathname !== '/profile' && (
               <TouchableOpacity
                 style={styles.avatarButton}
-                onPress={() => navigateTo('Profile')}
+                onPress={() => openTab('/profile')}
                 activeOpacity={0.7}
                 accessibilityLabel="User Profile"
               >

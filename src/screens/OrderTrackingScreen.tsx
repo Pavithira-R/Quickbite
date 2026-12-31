@@ -2,17 +2,21 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
-import { useNavigation } from '../context/NavigationContext';
 import { useOrders } from '../context/OrdersContext';
 import { Header } from '../components/Header';
 import { OrderProgressTracker } from '../components/OrderProgressTracker';
+import { openTab } from '../utils/navigation';
 
 export const OrderTrackingScreen: React.FC = () => {
-  const { navigateTo } = useNavigation();
   const { orders, activeOrder, setActiveOrderById, advanceOrderStatus, reorderPastOrder } =
     useOrders();
 
   const currentOrder = activeOrder || orders[0];
+
+  const handleReorder = () => {
+    reorderPastOrder(currentOrder);
+    openTab('/cart');
+  };
 
   if (!currentOrder) {
     return (
@@ -26,7 +30,7 @@ export const OrderTrackingScreen: React.FC = () => {
           </Text>
           <TouchableOpacity
             style={styles.menuBtn}
-            onPress={() => navigateTo('Home')}
+            onPress={() => openTab('/menu')}
             activeOpacity={0.8}
           >
             <Text style={styles.menuBtnText}>Browse menu</Text>
@@ -155,11 +159,7 @@ export const OrderTrackingScreen: React.FC = () => {
             <Text style={styles.helpBtnText}>Help</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.reorderBtn}
-            onPress={() => reorderPastOrder(currentOrder)}
-            activeOpacity={0.8}
-          >
+          <TouchableOpacity style={styles.reorderBtn} onPress={handleReorder} activeOpacity={0.8}>
             <Ionicons name="refresh" size={16} color="#FFFFFF" />
             <Text style={styles.reorderBtnText}>Reorder</Text>
           </TouchableOpacity>

@@ -10,13 +10,12 @@ import {
   ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
-import { useNavigation } from '../context/NavigationContext';
 import { useAuth } from '../context/AuthContext';
 import { validateLoginInput } from '../utils/auth';
 
 export const LoginScreen: React.FC = () => {
-  const { navigateTo } = useNavigation();
   const { loginUser } = useAuth();
 
   const [studentId, setStudentId] = useState('');
@@ -188,7 +187,7 @@ export const LoginScreen: React.FC = () => {
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity style={styles.splashBackLink} onPress={() => navigateTo('Splash')}>
+        <TouchableOpacity style={styles.splashBackLink} onPress={() => router.dismissTo('/')}>
           <Text style={styles.splashBackText}>Back</Text>
         </TouchableOpacity>
       </ScrollView>

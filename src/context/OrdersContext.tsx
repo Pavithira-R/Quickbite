@@ -3,7 +3,6 @@ import { Order, OrderStatus } from '../types';
 import { generateOrderNumber, getNextOrderStatus } from '../utils/orders';
 import { useAuth } from './AuthContext';
 import { useCart } from './CartContext';
-import { useNavigation } from './NavigationContext';
 import { useToast } from './ToastContext';
 
 interface OrdersContextValue {
@@ -26,7 +25,6 @@ const OrdersContext = createContext<OrdersContextValue | undefined>(undefined);
 export const OrdersProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const { chargeWallet } = useAuth();
   const cart = useCart();
-  const { navigateTo } = useNavigation();
   const { showToast } = useToast();
   const [orders, setOrders] = useState<Order[]>([]);
   const [activeOrderId, setActiveOrderId] = useState<string | null>(null);
@@ -68,7 +66,6 @@ export const OrdersProvider: React.FC<{ children: ReactNode }> = ({ children }) 
     setActiveOrderId(order.id);
     cart.clearCart();
     showToast(`Order #${orderNumber} placed`, 'success');
-    navigateTo('OrderConfirmation', { orderId: order.id });
 
     return order;
   };
@@ -85,7 +82,6 @@ export const OrdersProvider: React.FC<{ children: ReactNode }> = ({ children }) 
   const reorderPastOrder = (order: Order) => {
     order.items.forEach((item) => cart.addToCart(item.menuItem, item.quantity, item.customization));
     showToast('Items added to your cart', 'success');
-    navigateTo('Cart');
   };
 
   return (

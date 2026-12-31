@@ -1,18 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
 import { useToast } from '../context/ToastContext';
-import { useNavigation } from '../context/NavigationContext';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useOrders } from '../context/OrdersContext';
 import { Header } from '../components/Header';
 import { IconName, Order } from '../types';
+import { openTab } from '../utils/navigation';
 
 export const CheckoutScreen: React.FC = () => {
   const { showToast } = useToast();
-  const { navigateTo } = useNavigation();
   const { user } = useAuth();
   const { cart, cartTotal, cartItemCount } = useCart();
   const { placeOrder } = useOrders();
@@ -57,13 +57,23 @@ export const CheckoutScreen: React.FC = () => {
   const [orderNotes, setOrderNotes] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const submitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Leaving the screen before the order goes through cancels it
+  useEffect(
+    () => () => {
+      if (submitTimer.current) clearTimeout(submitTimer.current);
+    },
+    [],
+  );
+
   const isWalletInsufficient =
     selectedPayment === 'Campus Smartcard' && (user?.walletBalance || 0) < cartTotal;
 
   const handleConfirmOrder = () => {
     if (cart.length === 0) {
       showToast('Your cart is empty.', 'error');
-      navigateTo('Home');
+      openTab('/menu');
       return;
     }
 
@@ -73,9 +83,10 @@ export const CheckoutScreen: React.FC = () => {
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      placeOrder(selectedSlot, selectedPayment, orderNotes);
-      setIsSubmitting(false);
+    submitTimer.current = setTimeout(() => {
+      const order = placeOrder(selectedSlot, selectedPayment, orderNotes);
+      // Replace checkout so going back can't submit the same order again
+      router.replace(`/order/${order.id}`);
     }, 600);
   };
 
@@ -184,7 +195,7 @@ export const CheckoutScreen: React.FC = () => {
                   Your campus balance (Rs. {user?.walletBalance.toFixed(2)}) is less than total
                   amount (Rs. {cartTotal.toFixed(2)}).
                 </Text>
-                <TouchableOpacity onPress={() => navigateTo('Profile')}>
+                <TouchableOpacity onPress={() => openTab('/profile')}>
                   <Text style={styles.topUpLink}>Top up wallet</Text>
                 </TouchableOpacity>
               </View>

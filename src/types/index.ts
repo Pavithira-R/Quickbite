@@ -80,19 +80,3 @@ export interface UserProfile {
   dietaryPreference: 'all' | 'veg';
   phone?: string;
 }
-
-export type ScreenName =
-  | 'Splash'
-  | 'Login'
-  | 'Home'
-  | 'ItemDetail'
-  | 'Cart'
-  | 'Checkout'
-  | 'OrderConfirmation'
-  | 'OrderTracking'
-  | 'Profile';
-
-export interface ScreenParams {
-  orderId?: string;
-  itemId?: string;
-}
