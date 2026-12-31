@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
-import { useNavigation } from '../context/NavigationContext';
 import { useAuth } from '../context/AuthContext';
 import { useMenu } from '../context/MenuContext';
 import { useCart } from '../context/CartContext';
@@ -11,9 +11,9 @@ import { CategoryPills } from '../components/CategoryPills';
 import { MenuCard } from '../components/MenuCard';
 import { CATEGORIES } from '../data/mockData';
 import { MenuItem } from '../types';
+import { openTab } from '../utils/navigation';
 
 export const HomeScreen: React.FC = () => {
-  const { navigateTo } = useNavigation();
   const { user } = useAuth();
   const {
     menuItems,
@@ -50,7 +50,7 @@ export const HomeScreen: React.FC = () => {
 
   const handleSelectItem = (item: MenuItem) => {
     setSelectedMenuItem(item);
-    navigateTo('ItemDetail', { itemId: item.id });
+    router.push(`/item/${item.id}`);
   };
 
   return (
@@ -72,7 +72,7 @@ export const HomeScreen: React.FC = () => {
 
           <TouchableOpacity
             style={styles.walletPill}
-            onPress={() => navigateTo('Profile')}
+            onPress={() => openTab('/profile')}
             activeOpacity={0.8}
           >
             <Ionicons name="wallet-outline" size={15} color={Colors.primaryDark} />
@@ -170,7 +170,7 @@ export const HomeScreen: React.FC = () => {
         <View style={styles.floatingCartContainer}>
           <TouchableOpacity
             style={styles.floatingCartButton}
-            onPress={() => navigateTo('Cart')}
+            onPress={() => openTab('/cart')}
             activeOpacity={0.9}
           >
             <View style={styles.cartCountCircle}>

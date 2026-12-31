@@ -2,11 +2,10 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
-import { useNavigation } from '../context/NavigationContext';
 import { useOrders } from '../context/OrdersContext';
+import { openTab } from '../utils/navigation';
 
 export const OrderConfirmationScreen: React.FC = () => {
-  const { navigateTo } = useNavigation();
   const { activeOrder } = useOrders();
 
   const order = activeOrder;
@@ -15,7 +14,7 @@ export const OrderConfirmationScreen: React.FC = () => {
     return (
       <View style={styles.container}>
         <Text>No order found</Text>
-        <TouchableOpacity onPress={() => navigateTo('Home')}>
+        <TouchableOpacity onPress={() => openTab('/menu')}>
           <Text>Back to menu</Text>
         </TouchableOpacity>
       </View>
@@ -91,7 +90,7 @@ export const OrderConfirmationScreen: React.FC = () => {
         <View style={styles.actionsBox}>
           <TouchableOpacity
             style={styles.trackBtn}
-            onPress={() => navigateTo('OrderTracking', { orderId: order.id })}
+            onPress={() => openTab('/orders')}
             activeOpacity={0.85}
           >
             <Ionicons name="compass-outline" size={18} color="#FFFFFF" />
@@ -100,7 +99,7 @@ export const OrderConfirmationScreen: React.FC = () => {
 
           <TouchableOpacity
             style={styles.homeBtn}
-            onPress={() => navigateTo('Home')}
+            onPress={() => openTab('/menu')}
             activeOpacity={0.7}
           >
             <Text style={styles.homeBtnText}>Back to menu</Text>

@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
 import { useToast } from '../context/ToastContext';
-import { useNavigation } from '../context/NavigationContext';
 import { useCart } from '../context/CartContext';
 import { Header } from '../components/Header';
 import { MenuItemImage } from '../components/MenuItemImage';
+import { openTab } from '../utils/navigation';
 
 export const CartScreen: React.FC = () => {
   const { showToast } = useToast();
-  const { navigateTo } = useNavigation();
   const {
     cart,
     removeFromCart,
@@ -57,7 +57,7 @@ export const CartScreen: React.FC = () => {
           <Text style={styles.emptySub}>Add something from the menu to order ahead.</Text>
           <TouchableOpacity
             style={styles.browseMenuBtn}
-            onPress={() => navigateTo('Home')}
+            onPress={() => openTab('/menu')}
             activeOpacity={0.85}
           >
             <Ionicons name="restaurant-outline" size={18} color="#FFFFFF" />
@@ -268,7 +268,7 @@ export const CartScreen: React.FC = () => {
 
         <TouchableOpacity
           style={styles.checkoutBtn}
-          onPress={() => navigateTo('Checkout')}
+          onPress={() => router.push('/checkout')}
           activeOpacity={0.85}
         >
           <Text style={styles.checkoutBtnText}>Checkout</Text>

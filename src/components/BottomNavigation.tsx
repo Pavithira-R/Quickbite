@@ -1,27 +1,24 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { usePathname } from 'expo-router';
 import { Colors } from '../theme/colors';
-import { useNavigation } from '../context/NavigationContext';
 import { useCart } from '../context/CartContext';
 import { useOrders } from '../context/OrdersContext';
-import { IconName, ScreenName } from '../types';
+import { IconName } from '../types';
+import { openTab, TabHref } from '../utils/navigation';
 
 export const BottomNavigation: React.FC = () => {
-  const { currentScreen, navigateTo } = useNavigation();
+  const pathname = usePathname();
   const { cartItemCount } = useCart();
   const { orders } = useOrders();
-
-  if (currentScreen === 'Splash' || currentScreen === 'Login') {
-    return null;
-  }
 
   const activeOrdersCount = orders.filter(
     (o) => o.status === 'Placed' || o.status === 'Preparing' || o.status === 'Ready for Pickup',
   ).length;
 
   interface TabItem {
-    id: ScreenName;
+    href: TabHref;
     label: string;
     icon: IconName;
     activeIcon: IconName;
@@ -30,27 +27,27 @@ export const BottomNavigation: React.FC = () => {
 
   const tabs: TabItem[] = [
     {
-      id: 'Home',
+      href: '/menu',
       label: 'Menu',
       icon: 'restaurant-outline',
       activeIcon: 'restaurant',
     },
     {
-      id: 'Cart',
+      href: '/cart',
       label: 'Cart',
       icon: 'cart-outline',
       activeIcon: 'cart',
       badge: cartItemCount,
     },
     {
-      id: 'OrderTracking',
+      href: '/orders',
       label: 'Tracker',
       icon: 'time-outline',
       activeIcon: 'time',
       badge: activeOrdersCount,
     },
     {
-      id: 'Profile',
+      href: '/profile',
       label: 'Profile',
       icon: 'person-outline',
       activeIcon: 'person',
@@ -61,12 +58,12 @@ export const BottomNavigation: React.FC = () => {
     <View style={styles.container}>
       <View style={styles.navBar}>
         {tabs.map((tab) => {
-          const isActive = currentScreen === tab.id;
+          const isActive = pathname === tab.href;
           return (
             <TouchableOpacity
-              key={tab.id}
+              key={tab.href}
               style={[styles.tabButton, isActive && styles.activeTabButton]}
-              onPress={() => navigateTo(tab.id)}
+              onPress={() => openTab(tab.href)}
               activeOpacity={0.7}
             >
               <View style={styles.iconWrapper}>

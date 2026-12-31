@@ -2,16 +2,15 @@ import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
-import { useNavigation } from '../context/NavigationContext';
 import { useMenu } from '../context/MenuContext';
 import { useCart } from '../context/CartContext';
 import { Header } from '../components/Header';
 import { MenuItemImage } from '../components/MenuItemImage';
 import { CustomizationOption } from '../types';
 import { calculateUnitPrice, getDefaultCustomization } from '../utils/cart';
+import { goBack } from '../utils/navigation';
 
 export const ItemDetailScreen: React.FC = () => {
-  const { goBack } = useNavigation();
   const { selectedMenuItem, favorites, toggleFavorite } = useMenu();
   const { addToCart } = useCart();
 

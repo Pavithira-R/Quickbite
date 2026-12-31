@@ -1,18 +1,21 @@
-import { ScreenName, ScreenParams } from '../types';
+import { router } from 'expo-router';
 
-// Navigation stack: Splash, Login and Home reset the stack; other screens push onto it
-export type ScreenStack = { screen: ScreenName; params?: ScreenParams }[];
+export type TabHref = '/menu' | '/cart' | '/orders' | '/profile';
 
-export const pushScreen = (
-  stack: ScreenStack,
-  screen: ScreenName,
-  params?: ScreenParams,
-): ScreenStack => {
-  if (screen === 'Splash' || screen === 'Login' || screen === 'Home') {
-    return [{ screen, params }];
+// Closes any page open on top of the tabs, such as a dish or checkout, before switching tab
+export const openTab = (href: TabHref) => {
+  if (router.canDismiss()) {
+    router.dismissTo(href);
+  } else {
+    router.navigate(href);
   }
-  return [...stack, { screen, params }];
 };
 
-export const popScreen = (stack: ScreenStack): ScreenStack =>
-  stack.length > 1 ? stack.slice(0, -1) : [{ screen: 'Home' }];
+// Pages opened directly from a link have nothing to go back to, so fall back to the menu
+export const goBack = () => {
+  if (router.canGoBack()) {
+    router.back();
+  } else {
+    router.replace('/menu');
+  }
+};

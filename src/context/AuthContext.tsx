@@ -1,6 +1,5 @@
 import React, { createContext, ReactNode, useContext, useState } from 'react';
 import { UserProfile } from '../types';
-import { useNavigation } from './NavigationContext';
 import { useToast } from './ToastContext';
 
 type CampusRole = UserProfile['campusRole'];
@@ -43,7 +42,6 @@ const createProfile = (emailOrId: string, role: CampusRole): UserProfile => {
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const { navigateTo } = useNavigation();
   const { showToast } = useToast();
   const [user, setUser] = useState<UserProfile | null>(null);
 
@@ -52,13 +50,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const loginUser = (emailOrId: string, role: CampusRole = 'Student', isGuestMode = false) => {
     setUser(isGuestMode ? GUEST_PROFILE : createProfile(emailOrId, role));
     showToast(isGuestMode ? 'Signed in as guest' : 'Signed in', 'success');
-    navigateTo('Home');
   };
 
   const logoutUser = () => {
     setUser(null);
     showToast('Signed out', 'info');
-    navigateTo('Login');
   };
 
   const updateUserProfile = (updates: Partial<UserProfile>) => {

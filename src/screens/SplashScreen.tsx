@@ -1,12 +1,11 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
-import { useNavigation } from '../context/NavigationContext';
 import { useAuth } from '../context/AuthContext';
 
 export const SplashScreen: React.FC = () => {
-  const { navigateTo } = useNavigation();
   const { loginUser } = useAuth();
 
   return (
@@ -46,7 +45,7 @@ export const SplashScreen: React.FC = () => {
 
         <TouchableOpacity
           style={styles.startButton}
-          onPress={() => navigateTo('Login')}
+          onPress={() => router.push('/login')}
           activeOpacity={0.85}
         >
           <Text style={styles.startButtonText}>Get Started</Text>
