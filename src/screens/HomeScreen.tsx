@@ -15,14 +15,8 @@ import { openTab } from '../utils/navigation';
 
 export const HomeScreen: React.FC = () => {
   const { user } = useAuth();
-  const {
-    menuItems,
-    selectedCategory,
-    setSelectedCategory,
-    searchQuery,
-    setSearchQuery,
-    setSelectedMenuItem,
-  } = useMenu();
+  const { menuItems, selectedCategory, setSelectedCategory, searchQuery, setSearchQuery } =
+    useMenu();
   const { cartItemCount } = useCart();
 
   const [dietaryFilter, setDietaryFilter] = useState<'all' | 'veg'>('all');
@@ -49,7 +43,6 @@ export const HomeScreen: React.FC = () => {
       : CATEGORIES.find((category) => category.id === selectedCategory)?.label;
 
   const handleSelectItem = (item: MenuItem) => {
-    setSelectedMenuItem(item);
     router.push(`/item/${item.id}`);
   };
 

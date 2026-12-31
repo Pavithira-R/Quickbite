@@ -5,8 +5,6 @@ import { useToast } from './ToastContext';
 
 interface MenuContextValue {
   menuItems: MenuItem[];
-  selectedMenuItem: MenuItem | null;
-  setSelectedMenuItem: (item: MenuItem | null) => void;
   favorites: string[];
   toggleFavorite: (itemId: string) => void;
   searchQuery: string;
@@ -19,7 +17,6 @@ const MenuContext = createContext<MenuContextValue | undefined>(undefined);
 
 export const MenuProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const { showToast } = useToast();
-  const [selectedMenuItem, setSelectedMenuItem] = useState<MenuItem | null>(null);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -34,8 +31,6 @@ export const MenuProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     <MenuContext.Provider
       value={{
         menuItems: MENU_ITEMS,
-        selectedMenuItem,
-        setSelectedMenuItem,
         favorites,
         toggleFavorite,
         searchQuery,

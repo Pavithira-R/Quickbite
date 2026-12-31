@@ -1,25 +1,36 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useLocalSearchParams } from 'expo-router';
 import { Colors, Spacing, BorderRadius } from '../theme/colors';
 import { useOrders } from '../context/OrdersContext';
+import { Header } from '../components/Header';
 import { openTab } from '../utils/navigation';
 
 export const OrderConfirmationScreen: React.FC = () => {
-  const { activeOrder } = useOrders();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { orders, setActiveOrderById } = useOrders();
 
-  const order = activeOrder;
+  const order = orders.find((o) => o.id === id);
 
   if (!order) {
     return (
       <View style={styles.container}>
-        <Text>No order found</Text>
-        <TouchableOpacity onPress={() => openTab('/menu')}>
-          <Text>Back to menu</Text>
-        </TouchableOpacity>
+        <Header showBack />
+        <View style={styles.notFoundContent}>
+          <Text style={styles.notFoundText}>Order not found.</Text>
+          <TouchableOpacity style={styles.homeBtn} onPress={() => openTab('/menu')}>
+            <Text style={styles.homeBtnText}>Back to menu</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     );
   }
+
+  const handleTrackOrder = () => {
+    setActiveOrderById(order.id);
+    openTab('/orders');
+  };
 
   return (
     <View style={styles.container}>
@@ -88,11 +99,7 @@ export const OrderConfirmationScreen: React.FC = () => {
         </View>
 
         <View style={styles.actionsBox}>
-          <TouchableOpacity
-            style={styles.trackBtn}
-            onPress={() => openTab('/orders')}
-            activeOpacity={0.85}
-          >
+          <TouchableOpacity style={styles.trackBtn} onPress={handleTrackOrder} activeOpacity={0.85}>
             <Ionicons name="compass-outline" size={18} color="#FFFFFF" />
             <Text style={styles.trackBtnText}>Track order</Text>
           </TouchableOpacity>
@@ -111,6 +118,17 @@ export const OrderConfirmationScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+  notFoundContent: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: Spacing.xl,
+    gap: Spacing.md,
+  },
+  notFoundText: {
+    fontSize: 16,
+    color: Colors.textSecondary,
+  },
   container: {
     flex: 1,
     backgroundColor: Colors.background,
